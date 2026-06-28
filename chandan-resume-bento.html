@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chandan — Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#170F2E;
+    --bg-2:#1F1640;
+    --card:#241A4A;
+    --card-2:#2B2057;
+    --line:rgba(255,255,255,0.09);
+    --text:#F4F1FA;
+    --muted:#A99FC9;
+    --orange:#FF7A4D;
+    --yellow:#FFD23F;
+    --lime:#C6FF5C;
+    --pink:#FF5C9E;
+    --serif:'Fraunces', serif;
+    --sans:'Manrope', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+  ::selection{background:var(--lime);color:#170F2E;}
+
+  /* ---------------- nav ---------------- */
+  nav{position:sticky;top:0;z-index:50;padding:22px 0;}
+  nav .inner{
+    max-width:1080px;margin:0 auto;padding:0 28px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{font-family:var(--serif);font-weight:600;font-size:21px;}
+  .logo .dot{color:var(--lime);}
+  .navlinks{display:flex;gap:8px;background:rgba(255,255,255,0.06);border:1px solid var(--line);
+    border-radius:999px;padding:6px;backdrop-filter:blur(10px);}
+  .navlinks a{font-size:13px;font-weight:600;padding:9px 18px;border-radius:999px;color:var(--muted);transition:.25s;}
+  .navlinks a:hover{color:var(--bg);background:var(--lime);}
+  @media (max-width:680px){.navlinks{display:none;}}
+
+  /* ---------------- hero ---------------- */
+  .hero{position:relative;padding:50px 0 90px;overflow:hidden;}
+  .blob{
+    position:absolute;border-radius:50%;filter:blur(0px);z-index:0;
+    background:conic-gradient(from 90deg, var(--orange), var(--pink), var(--yellow), var(--orange));
+    animation:morph 12s ease-in-out infinite, spin 22s linear infinite;
+    opacity:0.85;
+  }
+  .blob.b1{width:480px;height:480px;top:-180px;right:-160px;}
+  @keyframes morph{
+    0%,100%{border-radius:42% 58% 65% 35% / 45% 45% 55% 55%;}
+    25%{border-radius:60% 40% 30% 70% / 55% 65% 35% 45%;}
+    50%{border-radius:38% 62% 55% 45% / 60% 35% 65% 40%;}
+    75%{border-radius:55% 45% 40% 60% / 40% 60% 40% 60%;}
+  }
+  @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+  .hero .wrap{position:relative;z-index:1;}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;
+    background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:999px;margin-bottom:30px;
+  }
+  .eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime);
+    animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.8);}}
+
+  h1{
+    font-family:var(--serif);font-weight:600;font-size:clamp(46px,8vw,92px);line-height:0.98;letter-spacing:-0.01em;
+  }
+  h1 .line2{display:block;font-style:italic;font-weight:500;
+    background:linear-gradient(95deg,var(--orange),var(--yellow));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{max-width:540px;margin-top:26px;color:var(--muted);font-size:17px;}
+  .hero-sub strong{color:var(--text);}
+
+  .hero-ctas{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap;}
+  .btn{
+    font-weight:700;font-size:14px;padding:15px 26px;border-radius:14px;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .btn-fill{background:var(--lime);color:#170F2E;}
+  .btn-fill:hover{transform:translateY(-3px);box-shadow:0 10px 24px -8px rgba(198,255,92,0.5);}
+  .btn-line{border:1px solid var(--line);background:rgba(255,255,255,0.04);}
+  .btn-line:hover{transform:translateY(-3px);border-color:var(--pink);}
+
+  /* ---------------- marquee ---------------- */
+  .marquee-wrap{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--card);padding:18px 0;overflow:hidden;white-space:nowrap;
+    transform:rotate(-1deg);margin:0 -40px 70px;
+  }
+  .marquee{display:inline-flex;animation:scroll 28s linear infinite;}
+  .marquee span{
+    font-family:var(--serif);font-size:21px;font-weight:500;font-style:italic;color:var(--muted);
+    padding:0 30px;display:inline-flex;align-items:center;gap:30px;
+  }
+  .marquee span::after{content:"✦";color:var(--orange);font-style:normal;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------------- section heads ---------------- */
+  .section{padding:50px 0 90px;}
+  .head-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:12px;}
+  .kicker{font-size:13px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--orange);}
+  h2{font-family:var(--serif);font-size:clamp(30px,4vw,44px);font-weight:600;margin-top:8px;}
+  .count-tag{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:15px;}
+
+  /* ---------------- bento grid (skills) ---------------- */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  @media (max-width:900px){.bento{grid-template-columns:repeat(2,1fr);}}
+  .bcard{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;
+    transition:transform .3s ease, background .3s ease;position:relative;overflow:hidden;
+  }
+  .bcard:hover{transform:translateY(-6px) rotate(-0.5deg);background:var(--card-2);}
+  .bcard .icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:14px;margin-bottom:16px;}
+  .bcard.c1 .icon{background:var(--orange);color:#170F2E;}
+  .bcard.c2 .icon{background:var(--lime);color:#170F2E;}
+  .bcard.c3 .icon{background:var(--pink);color:#170F2E;}
+  .bcard.c4 .icon{background:var(--yellow);color:#170F2E;}
+  .bcard h3{font-family:var(--serif);font-size:18px;font-weight:600;margin-bottom:12px;}
+  .bcard ul{list-style:none;display:flex;flex-direction:column;gap:7px;}
+  .bcard li{font-size:13px;color:var(--muted);}
+  .bcard li::before{content:"— ";color:var(--orange);}
+
+  /* ---------------- highlight banner ---------------- */
+  .banner{
+    background:linear-gradient(120deg, var(--orange), var(--pink));
+    border-radius:24px;padding:46px 42px;color:#170F2E;position:relative;overflow:hidden;
+  }
+  .banner::before{
+    content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
+    background:rgba(255,255,255,0.18);
+  }
+  .banner .tag{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;display:block;}
+  .banner p{font-family:var(--serif);font-size:clamp(19px,2.4vw,26px);font-weight:500;max-width:780px;position:relative;z-index:1;}
+
+  /* ---------------- project list ---------------- */
+  .proj-meta{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:36px;font-size:14px;color:var(--muted);}
+  .proj-meta b{color:var(--text);}
+  .accordion{display:flex;flex-direction:column;gap:12px;}
+  .acc-item{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  }
+  .acc-head{
+    display:flex;align-items:center;justify-content:space-between;padding:20px 24px;cursor:pointer;
+    gap:16px;
+  }
+  .acc-head .num{font-family:var(--serif);font-style:italic;color:var(--orange);font-size:18px;min-width:34px;}
+  .acc-head .title{font-weight:700;font-size:15.5px;flex:1;}
+  .acc-head .plus{
+    width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    flex:none;transition:transform .3s ease, background .3s;font-size:15px;
+  }
+  .acc-item.open .acc-head .plus{transform:rotate(45deg);background:var(--lime);color:#170F2E;border-color:var(--lime);}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .acc-body-inner{padding:0 24px 22px 70px;color:var(--muted);font-size:14.5px;}
+  .acc-item.open .acc-body{max-height:200px;}
+
+  /* ---------------- footer / contact ---------------- */
+  footer{padding:30px 0 60px;}
+  .contact-card{
+    background:var(--card);border:1px solid var(--line);border-radius:28px;padding:60px 50px;text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .contact-card h2{margin-bottom:18px;}
+  .contact-card .sub{color:var(--muted);max-width:460px;margin:0 auto 36px;}
+  .contact-grid{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+  .ccard{
+    background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:16px 22px;
+    display:flex;align-items:center;gap:10px;font-weight:600;font-size:13.5px;transition:.25s;
+  }
+  .ccard:hover{transform:translateY(-4px);background:var(--lime);color:#170F2E;}
+  .ccard svg{width:16px;height:16px;}
+  .copyright{text-align:center;margin-top:36px;color:var(--muted);font-size:12.5px;}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <div class="logo">chandan<span class="dot">.</span></div>
+    <div class="navlinks">
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="blob b1"></div>
+  <div class="wrap">
+    <div class="eyebrow"><span class="pulse"></span>Open to new roles</div>
+    <h1>Backend engineer.<span class="line2">Scale specialist.</span></h1>
+    <p class="hero-sub">
+      I'm <strong>Chandan</strong> — 4+ years designing Java microservices that hold up under
+      real traffic. Spring Boot, gRPC, MySQL, and GCP, shipped for an app with <strong>1M+ users</strong>.
+    </p>
+    <div class="hero-ctas">
+      <a class="btn btn-fill" href="mailto:nckr2014@gmail.com">Say hello ↗</a>
+      <a class="btn btn-line" href="https://github.com/chandan-codeprism" target="_blank" rel="noopener">View GitHub</a>
+      <a class="btn btn-line" href="https://www.linkedin.com/in/chandan-rai-343aaa1b9/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>Java</span><span>Spring Boot</span><span>gRPC</span><span>MySQL</span><span>Kubernetes</span><span>GCP</span><span>Kafka</span><span>Redis</span>
+    <span>Java</span><span>Spring Boot</span><span>gRPC</span><span>MySQL</span><span>Kubernetes</span><span>GCP</span><span>Kafka</span><span>Redis</span>
+  </div>
+</div>
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div><div class="kicker">Toolbox</div><h2>What I build with</h2></div>
+      <div class="count-tag">4 categories</div>
+    </div>
+    <div class="bento">
+      <div class="bcard c1 reveal">
+        <div class="icon">①</div>
+        <h3>Core &amp; Frameworks</h3>
+        <ul>
+          <li>Java &amp; SQL</li><li>Spring Boot / Framework</li><li>Spring Data JPA, Hibernate</li>
+          <li>gRPC &amp; REST APIs</li><li>Microservices</li>
+        </ul>
+      </div>
+      <div class="bcard c2 reveal">
+        <div class="icon">②</div>
+        <h3>Data Layer</h3>
+        <ul>
+          <li>MySQL</li><li>Query Optimization &amp; Indexing</li><li>DB Performance Tuning</li>
+          <li>EHCache</li><li>Redis</li>
+        </ul>
+      </div>
+      <div class="bcard c3 reveal">
+        <div class="icon">③</div>
+        <h3>Cloud &amp; Infra</h3>
+        <ul>
+          <li>Google Cloud Platform</li><li>Pub/Sub &amp; Kafka</li><li>Docker, Kubernetes / GKE</li>
+          <li>ArgoCD &amp; Helm</li><li>CI/CD</li>
+        </ul>
+      </div>
+      <div class="bcard c4 reveal">
+        <div class="icon">④</div>
+        <h3>Practice</h3>
+        <ul>
+          <li>Git, Maven, Gradle</li><li>SonarQube</li><li>GitHub Actions</li>
+          <li>Agile</li><li>Mac / Linux / Windows</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="banner reveal">
+      <span class="tag">★ The headline achievement</span>
+      <p>
+        Designed and built scalable backend microservices for the Heartfulness meditation app — serving over <b>1 million users</b> —
+        using Java, Spring Boot, gRPC, MySQL, and GCP, with event-driven architecture on Pub/Sub. Led performance work,
+        a major auth migration, and large-scale data sync, working closely with product, QA, and DevOps.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div><div class="kicker">Flagship project</div><h2>Wellness &amp; Meditation App</h2></div>
+      <div class="count-tag">13 milestones</div>
+    </div>
+    <div class="proj-meta reveal">
+      <div><b>Scale</b> · 1M+ users</div>
+      <div><b>Stack</b> · Java, Spring Boot, gRPC, MySQL, GCP, K8s</div>
+      <div><b>Role</b> · Backend / Platform Engineer</div>
+    </div>
+
+    <div class="accordion reveal" id="accordion">
+      <div class="acc-item open">
+        <div class="acc-head"><span class="num">01</span><span class="title">Platform &amp; modernization</span><span class="plus">+</span></div>
+        <div class="acc-body"><div class="acc-body-inner">Migrated services from Java 11 to Java 21 and ran a Kubernetes MySQL 8.0 → 8.4 migration across 50M+ records — controlled cutover, full schema validation, rollback ready.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="num">02</span><span class="title">Live streaming &amp; social meditation</span><span class="plus">+</span></div>
+        <div class="acc-body"><div class="acc-body-inner">Multi-platform live streaming (Zoom, AWS IVS, YouTube) for large events, plus real-time One-to-One, Group, and Circle Meditation experiences.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="num">03</span><span class="title">Localization &amp; notifications</span><span class="plus">+</span></div>
+        <div class="acc-body"><div class="acc-body-inner">Built a Dynamic Language Management System for runtime localization across 10+ domains, and a notification platform for reminders, events, and campaigns.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="num">04</span><span class="title">Identity migration</span><span class="plus">+</span></div>
+        <div class="acc-body"><div class="acc-body-inner">Led migration of 5M+ users from Firebase Auth to Keycloak with Python-based automation for secure, seamless data sync.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="num">05</span><span class="title">WhatsApp commerce flows</span><span class="plus">+</span></div>
+        <div class="acc-body"><div class="acc-body-inner">Built actionable WhatsApp workflows via Interakt — backend APIs, context tracking, secure callbacks, bidirectional notifications.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="num">06</span><span class="title">Stability &amp; performance</span><span class="plus">+</span></div>
+        <div class="acc-body"><div class="acc-body-inner">Fixed JVM OOM issues via tuning, added K8s liveness probes and self-healing, cut response times up to 40% through query, indexing, and caching work.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="num">07</span><span class="title">Event-driven &amp; messaging</span><span class="plus">+</span></div>
+        <div class="acc-body"><div class="acc-body-inner">Built event-driven flows on Google Pub/Sub and Apache Kafka — fault-tolerant, high-throughput producers and consumers.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="num">08</span><span class="title">Quality &amp; CI/CD</span><span class="plus">+</span></div>
+        <div class="acc-body"><div class="acc-body-inner">Set org-wide quality standards with SonarQube + GitHub Actions, and built integration test suites across services.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="num">09</span><span class="title">API infrastructure</span><span class="plus">+</span></div>
+        <div class="acc-body"><div class="acc-body-inner">Upgraded from ESPv1 to ESPv2, resolving inter-service issues and standardizing API versioning.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="num">10</span><span class="title">Database performance</span><span class="plus">+</span></div>
+        <div class="acc-body"><div class="acc-body-inner">Fixed high-CPU bottlenecks via dedicated DB instances and workload redistribution, using GCP Query Insights to track slow queries.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="num">11</span><span class="title">GitOps on GKE</span><span class="plus">+</span></div>
+        <div class="acc-body"><div class="acc-body-inner">Architected GitOps on GKE with ArgoCD, Helm, App-of-Apps across 32+ microservices, with RBAC, ingress, and TLS.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="num">12</span><span class="title">Caching &amp; delivery</span><span class="plus">+</span></div>
+        <div class="acc-body"><div class="acc-body-inner">Rolled out Redis distributed caching and CDN delivery for low-latency global access.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="num">13</span><span class="title">Incident response — key compromise</span><span class="plus">+</span></div>
+        <div class="acc-body"><div class="acc-body-inner">Led remediation of a GCP key compromise: rotated secrets, moved values to Secret Manager + ESO, enforced time-bound IAM access.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <h2>Let's build something that scales.</h2>
+      <p class="sub">Open to backend &amp; platform engineering roles. Drop a message — I usually reply within a day.</p>
+      <div class="contact-grid">
+        <a class="ccard" href="mailto:nckr2014@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+          nckr2014@gmail.com
+        </a>
+        <a class="ccard" href="tel:+919304367441">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.36 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.34 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +91 93043 67441
+        </a>
+        <a class="ccard" href="https://github.com/chandan-codeprism" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.5c0 4.86 3.15 8.98 7.52 10.43.55.1.75-.24.75-.53v-1.86c-3.06.66-3.7-1.48-3.7-1.48-.5-1.27-1.22-1.6-1.22-1.6-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.67 2.57 1.19 3.2.91.1-.71.39-1.19.71-1.46-2.44-.28-5-1.22-5-5.42 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.02 1.12a10.5 10.5 0 0 1 5.5 0c2.1-1.42 3.02-1.12 3.02-1.12.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.21-2.57 5.14-5.02 5.41.4.35.75 1.03.75 2.08v3.08c0 .29.2.64.76.53A11.01 11.01 0 0 0 23.02 11.5C23.02 5.24 18.27.5 12 .5z"/></svg>
+          github
+        </a>
+        <a class="ccard" href="https://www.linkedin.com/in/chandan-rai-343aaa1b9/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          linkedin
+        </a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Chandan · Hyderabad, India</div>
+  </div>
+</footer>
+
+<script>
+  // accordion
+  document.querySelectorAll('.acc-head').forEach(head=>{
+    head.addEventListener('click', ()=>{
+      const item = head.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.acc-item').forEach(i=>i.classList.remove('open'));
+      if(!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // scroll reveal
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
